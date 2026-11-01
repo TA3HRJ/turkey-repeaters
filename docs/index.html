@@ -195,9 +195,8 @@
 <!-- HEADER: family bar (back link to aprsagent.com + site name) -->
 <header class="fam-bar">
   <div class="wrap bar">
-    <a class="fam-home" href="https://aprsagent.com/#tools" title="aprsagent.com — Telsizci araçları / Ham radio tools">
-      <img src="assets/aprsagent-mark.svg" alt=""><span class="t">aprsagent.com</span>
-    </a>
+    <a class="fam-mark" href="assets/aprsagent-mark.svg" data-fam-logo title="APRS-Agent logo — büyük görünüm · large view" aria-label="APRS-Agent logo — büyük görünüm · large view"><img src="assets/aprsagent-mark.svg" alt="" width="24" height="24"></a>
+    <a class="fam-home" href="https://aprsagent.com/#tools" title="aprsagent.com — Telsizci araçları / Ham radio tools"><span class="t">aprsagent.com</span></a>
     <span class="fam-sep" aria-hidden="true"></span>
     <a class="fam-site" href="./">REPEATERS</a>
     <span class="sp"></span>
@@ -212,6 +211,11 @@
     <a class="ghl" href="https://github.com/TA3HRJ/turkey-repeaters" rel="noopener">GitHub ↗</a>
   </div>
 </header>
+<dialog class="fam-logo" id="fam-logo" aria-label="APRS-Agent logo">
+  <img src="assets/aprsagent-mark.svg" alt="APRS-Agent logo">
+  <p>APRS<span>-Agent</span></p>
+  <a href="https://aprsagent.com/">aprsagent.com →</a>
+</dialog>
 
 <!-- INTRO -->
 <div class="intro">
@@ -1779,5 +1783,10 @@ document.addEventListener("DOMContentLoaded",()=>{
   }
 });
 </script>
+<script>(function(){var d=document.getElementById("fam-logo");
+if(!d||typeof d.showModal!=="function")return;
+document.querySelectorAll("[data-fam-logo]").forEach(function(a){a.addEventListener("click",function(e){
+e.preventDefault();d.showModal();});});
+d.addEventListener("click",function(e){if(!e.target.closest("a"))d.close();});})();</script>
 </body>
 </html>
