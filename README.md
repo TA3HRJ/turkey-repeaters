@@ -133,9 +133,13 @@ Each record in `repeaters.json` contains:
 
 All formats are available via the Export Wizard on the site:
 
-- **Generic CSV** — spreadsheet-compatible
+- **Generic CSV** — spreadsheet-compatible; UTF-8 with BOM, so Excel shows Turkish letters
 - **CHIRP CSV** — import into CHIRP software
 - **Anytone CPS CSV** — Anytone D890UV channel list
+
+CHIRP and Anytone channels are analog FM, so DMR / NXDN / D-STAR-only and cross-band
+repeaters are left out of those two, and the wizard says how many. C4FM repeaters stay:
+they usually pass analog FM too.
 - **GPX** — GPS waypoints (exact or approximate coords)
 - **KML** — Google Earth / Maps layer
 
